@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# POS System
 
-## Getting Started
+A point-of-sale system built with Next.js, React, and Zustand for inventory and cart management.
 
-First, run the development server:
+## Features
+
+- **Admin Dashboard**: Manage products (create, update, delete)
+- **Product Catalog**: Browse and search products
+- **Shopping Cart**: Add/remove items with quantity management
+- **User Authentication**: Role-based access (admin/user)
+- **State Management**: Zustand with localStorage persistence
+- **Responsive UI**: Tailwind CSS styling
+- **Fully Tested**: 65 unit tests with Jest and React Testing Library
+
+## Tech Stack
+
+- **Next.js 16.1.6** with React 19.2.3
+- **TypeScript** for type safety
+- **Zustand 5.0.11** for state management
+- **Tailwind CSS 4** for styling
+- **Jest & React Testing Library** for testing
+
+## Setup
+
+```bash
+npm install
+```
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test              # Run all tests
+npm run test:watch   # Run tests in watch mode
+npm run test:coverage # Generate coverage report
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/                  # Next.js app directory
+├── (auth)/          # Authentication pages
+├── (shop)/          # Shop pages & layouts
+components/         # Reusable React components
+store/             # Zustand stores & tests
+services/          # API/data service layer
+lib/               # Utilities & types
+data/              # Mock data
+```
 
-## Deploy on Vercel
+## Routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` - Home page
+- `/login` - User login
+- `/products` - Product catalog
+- `/cart` - Shopping cart
+- `/admin` - Admin dashboard (admin only)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## State Stores
+
+- **authStore**: User authentication & role management
+- **cartStore**: Shopping cart operations
+- **productStore**: Product CRUD & async state
